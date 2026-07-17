@@ -1,0 +1,159 @@
+/* File: css/styles.css */
+
+/* 1. Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;700&display=swap');
+
+/* 2. Core Variables */
+:root {
+  --color-blue: #004E89;
+  --color-gold: #C8A951;
+  --color-white: #FFFFFF;
+  --color-charcoal: #333333;
+  --color-gray-light: #F5F5F5;
+
+  --font-sans: 'Poppins', sans-serif;
+  --font-ar: 'Cairo', sans-serif;
+
+  --max-width: 1140px;
+  --spacing: 1.6rem;
+}
+
+/* 3. Base Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  background: var(--color-white);
+}
+a { color: var(--color-blue); text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* 4. Container & Utility Helpers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing);
+}
+h1, h2, h3, h4 { font-family: var(--font-sans); margin-bottom: 0.8rem; }
+h1 { font-size: 2.5rem; color: var(--color-blue); }
+
+/* 5. Navigation */
+header {
+  background: var(--color-white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--color-gray-light);
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing) 0;
+}
+.logo { font-size: 1.75rem; font-weight: 700; color: var(--color-blue); }
+nav a { margin-left: 1.2rem; font-weight: 600; }
+nav a.cta {
+  background: var(--color-gold);
+  padding: 0.4rem 1rem;
+  color: var(--color-white);
+  border-radius: 4px;
+}
+.menu-btn {
+  display: none;
+  background: none;
+  font-size: 1.8rem;
+  border: none;
+}
+
+/* Responsive menu (tiny JS) */
+@media (max-width: 768px) {
+  nav { position: absolute; top: 100%; left: 0;
+        right: 0; background: var(--color-white);
+        flex-direction: column;
+        display: none;
+        padding: var(--spacing);
+  }
+  nav.open { display: flex; }
+  header .container { flex-wrap: wrap; }
+  .menu-btn { display: block; }
+}
+
+/* 6. Hero Section */
+.hero {
+  position: relative;
+  text-align: center;
+  color: var(--color-white);
+}
+.hero img {
+  width: 100%;
+  height: 60vh;
+  object-fit: cover;
+}
+.hero .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  max-width: 90%;
+}
+
+/* 7. Sections */
+section {
+  padding: var(--spacing) 0;
+}
+section.bg-light {
+  background: var(--color-gray-light);
+}
+.cards, .grid-logos {
+  display: grid;
+  gap: var(--spacing);
+}
+.cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-logos { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); align-items: center; }
+
+/* 8. Contact Form (Contact Page) */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  margin-bottom: var(--spacing);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.contact-form button {
+  background: var(--color-blue);
+  color: var(--color-white);
+  padding: 0.7rem 1.5rem;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* 9. Footer */
+footer {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  padding: var(--spacing) 0;
+  font-size: 0.9rem;
+}
+footer a { color: var(--color-gold); }
+
